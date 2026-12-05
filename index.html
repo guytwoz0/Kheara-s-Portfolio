@@ -4,14 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Kheara Y. Gonzales | Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
+
 <body>
 
 <div class="background-decoration decoration-one"></div>
@@ -21,7 +25,8 @@
   <nav class="navbar">
     <a href="#home" class="logo">K<span>.</span>G</a>
 
-    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+    <button class="menu-toggle" id="menu-toggle"
+      aria-label="Toggle navigation" aria-expanded="false">
       ☰
     </button>
 
@@ -40,7 +45,8 @@
 
   <!-- HOME SECTION -->
   <section class="hero section" id="home">
-    <div class="hero-content">
+
+    <div class="hero-content reveal">
       <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
 
       <h1>
@@ -67,10 +73,12 @@
           <strong>02</strong>
           <span>Year College</span>
         </div>
+
         <div>
           <strong>BS</strong>
           <span>Mechatronics</span>
         </div>
+
         <div>
           <strong>CTU</strong>
           <span>Danao Campus</span>
@@ -78,13 +86,21 @@
       </div>
     </div>
 
-    <div class="hero-visual">
-      <div class="photo-frame">
-        <!-- Replace this image with your own picture -->
-        <img src="images/kheara.jpg" alt="Kheara Y. Gonzales"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+    <!-- PROFILE PHOTO -->
+    <div class="hero-visual reveal">
 
-        <div class="photo-placeholder">
+      <div class="photo-frame">
+
+        <!-- Your picture must be named kheara.jpg -->
+        <img
+          src="./kheara.jpg"
+          alt="Portrait of Kheara Y. Gonzales"
+          class="profile-picture"
+          onerror="this.style.display='none'; document.getElementById('photo-placeholder').style.display='flex';"
+        >
+
+        <!-- Appears only if the picture cannot be found -->
+        <div class="photo-placeholder" id="photo-placeholder">
           <span>KG</span>
           <p>YOUR PHOTO HERE</p>
         </div>
@@ -93,6 +109,7 @@
           <span>01 / STUDENT PROFILE</span>
           <span>✦</span>
         </div>
+
       </div>
 
       <div class="floating-note">
@@ -101,25 +118,32 @@
       </div>
 
       <div class="circle-decoration"></div>
+
     </div>
   </section>
 
+
   <!-- ABOUT SECTION -->
   <section class="about section" id="about">
-    <div class="section-heading">
+
+    <div class="section-heading reveal">
       <p class="eyebrow">GET TO KNOW ME</p>
       <h2>A Little <span>About Me</span></h2>
     </div>
 
     <div class="about-grid">
-      <div class="about-card about-intro">
+
+      <div class="about-card about-intro reveal">
         <span class="card-number">01 — INTRODUCTION</span>
+
         <h3>Nice to meet you!</h3>
+
         <p>
           Hello! My name is Kheara Y. Gonzales. I am a second-year
           college student taking Bachelor of Science in Mechatronics
           at Cebu Technological University.
         </p>
+
         <p>
           I am a hardworking, responsible, and dedicated person.
           I enjoy learning new things, especially developing my
@@ -127,10 +151,13 @@
         </p>
       </div>
 
-      <div class="about-card personal-card">
+      <div class="about-card personal-card reveal">
         <span class="card-number">02 — PERSONALITY</span>
+
         <div class="personal-icon">♡</div>
+
         <h3>Always Growing</h3>
+
         <p>
           I believe that continuous learning, patience, and hard
           work are important in achieving personal and
@@ -138,22 +165,34 @@
         </p>
       </div>
 
-      <div class="about-card education-card">
+      <div class="about-card education-card reveal">
         <span class="card-number">03 — EDUCATION</span>
+
         <div class="education-icon">✧</div>
+
         <h3>My Education</h3>
+
         <p>Bachelor of Science in Mechatronics</p>
+
         <strong>Cebu Technological University</strong>
-        <span class="education-year">Second Year College Student</span>
+
+        <span class="education-year">
+          Second Year College Student
+        </span>
       </div>
+
     </div>
   </section>
 
+
   <!-- SKILLS SECTION -->
   <section class="skills section" id="skills">
-    <div class="section-heading">
+
+    <div class="section-heading reveal">
       <p class="eyebrow">WHAT I CAN DO</p>
+
       <h2>My <span>Skills</span></h2>
+
       <p class="section-description">
         These are some of the technical and personal skills
         I have developed and continue to improve.
@@ -161,28 +200,39 @@
     </div>
 
     <div class="skills-container" id="skills-container">
-      <!-- Skill cards are generated using JavaScript -->
+      <!-- JavaScript generates the skill cards here -->
     </div>
 
-    <p class="small-note">Always learning. Always improving.</p>
+    <p class="small-note">
+      Always learning. Always improving.
+    </p>
+
   </section>
+
 
   <!-- HOBBIES SECTION -->
   <section class="hobbies section" id="hobbies">
-    <div class="section-heading">
+
+    <div class="section-heading reveal">
       <p class="eyebrow">LIFE OUTSIDE THE CLASSROOM</p>
+
       <h2>What I <span>Enjoy</span></h2>
     </div>
 
     <div class="hobby-grid" id="hobby-container">
-      <!-- Hobby cards are generated using JavaScript -->
+      <!-- JavaScript generates the hobby cards here -->
     </div>
+
   </section>
+
 
   <!-- FUTURE GOALS SECTION -->
   <section class="goals section" id="goals">
-    <div class="goal-content">
+
+    <div class="goal-content reveal">
+
       <p class="eyebrow">LOOKING AHEAD</p>
+
       <h2>My Future <span>Goals</span></h2>
 
       <p>
@@ -198,69 +248,108 @@
 
       <div class="quote-box">
         <span>“</span>
+
         <h3>
           Every step I take today brings me closer
           to the future I dream of.
         </h3>
+
         <small>— KHEARA Y. GONZALES</small>
       </div>
+
     </div>
 
-    <div class="goal-decoration">
+    <div class="goal-decoration reveal">
+
       <div class="goal-circle circle-large"></div>
       <div class="goal-circle circle-medium"></div>
+
       <div class="goal-center">✧</div>
-      <span class="goal-label">DREAM<br>CREATE<br>ACHIEVE</span>
+
+      <span class="goal-label">
+        DREAM<br>CREATE<br>ACHIEVE
+      </span>
+
     </div>
+
   </section>
+
 
   <!-- CONTACT SECTION -->
   <section class="contact section" id="contact">
-    <div class="section-heading">
+
+    <div class="section-heading reveal">
+
       <p class="eyebrow">LET'S CONNECT</p>
+
       <h2>Get In <span>Touch</span></h2>
+
       <p class="section-description">
         Thank you for visiting my portfolio. Feel free to contact me!
       </p>
+
     </div>
 
     <div class="contact-grid">
-      <a href="mailto:gonzaleskheara37@gmail.com" class="contact-card">
+
+      <a href="mailto:gonzaleskheara37@gmail.com"
+         class="contact-card reveal">
+
         <span class="contact-icon">✉</span>
+
         <div>
           <small>EMAIL ADDRESS</small>
           <h3>gonzaleskheara37@gmail.com</h3>
         </div>
+
         <span class="contact-arrow">↗</span>
+
       </a>
 
-      <a href="tel:09224012857" class="contact-card">
+      <a href="tel:09224012857"
+         class="contact-card reveal">
+
         <span class="contact-icon">☎</span>
+
         <div>
           <small>PHONE NUMBER</small>
           <h3>0922 401 2857</h3>
         </div>
+
         <span class="contact-arrow">↗</span>
+
       </a>
 
-      <div class="contact-card">
+      <div class="contact-card reveal">
+
         <span class="contact-icon">⌖</span>
+
         <div>
           <small>LOCATION</small>
           <h3>Cabungahan, Danao City</h3>
         </div>
+
       </div>
+
     </div>
   </section>
 
 </main>
 
+
+<!-- FOOTER -->
 <footer>
+
   <a href="#home" class="footer-logo">K<span>.</span>G</a>
+
   <p>Designed with creativity and dedication.</p>
-  <p>© <span id="year"></span> Kheara Y. Gonzales. All Rights Reserved.</p>
+
+  <p>
+    © <span id="year"></span> Kheara Y. Gonzales.
+    All Rights Reserved.
+  </p>
+
 </footer>
 
-<script src="script.js"></script>
 </body>
 </html>
