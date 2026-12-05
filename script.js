@@ -74,10 +74,10 @@ skills.forEach(skill => {
   card.className = "skill-card reveal";
 
   card.innerHTML = `
-        <div class="skill-icon">${skill.icon}</div>
-        <h3>${skill.title}</h3>
-        <p>${skill.description}</p>
-    `;
+    <div class="skill-icon">${skill.icon}</div>
+    <h3>${skill.title}</h3>
+    <p>${skill.description}</p>
+  `;
 
   skillsContainer.appendChild(card);
 });
@@ -95,10 +95,10 @@ hobbies.forEach(hobby => {
   card.className = "hobby-card reveal";
 
   card.innerHTML = `
-        <div class="hobby-icon">${hobby.icon}</div>
-        <h3>${hobby.title}</h3>
-        <p>${hobby.description}</p>
-    `;
+    <div class="hobby-icon">${hobby.icon}</div>
+    <h3>${hobby.title}</h3>
+    <p>${hobby.description}</p>
+  `;
 
   hobbyContainer.appendChild(card);
 });
@@ -112,12 +112,22 @@ const menuToggle = document.getElementById("menu-toggle");
 const navLinks = document.getElementById("nav-links");
 
 menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("show");
+  const isOpen = navLinks.classList.toggle("show");
+
+  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation" : "Open navigation"
+  );
+
+  menuToggle.textContent = isOpen ? "✕" : "☰";
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("show");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
   });
 });
 
@@ -126,20 +136,24 @@ document.querySelectorAll(".nav-links a").forEach(link => {
    SCROLL REVEAL ANIMATION
 ================================ */
 
-const observer = new IntersectionObserver(entries => {
+const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
+      revealObserver.unobserve(entry.target);
     }
   });
 }, {
   threshold: 0.12
 });
 
-document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
-});
+function observeRevealElements() {
+  document.querySelectorAll(".reveal:not(.visible)").forEach(element => {
+    revealObserver.observe(element);
+  });
+}
+
+observeRevealElements();
 
 
 /* ==============================
@@ -172,4 +186,22 @@ window.addEventListener("scroll", () => {
    FOOTER YEAR
 ================================ */
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+
+/* ==============================
+   CHECK PROFILE PHOTO
+================================ */
+
+const profilePicture = document.querySelector(".profile-picture");
+
+profilePicture.addEventListener("load", () => {
+  console.log("Kheara's profile picture loaded successfully.");
+});
+
+profilePicture.addEventListener("error", () => {
+  console.error(
+    "Photo not found. Make sure kheara.jpg is beside index.html."
+  );
+});
